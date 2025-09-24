@@ -5,10 +5,10 @@ const UserRouter = require("./Router/Users");
 const BookRouter = require("./Router/Books");
 
 mongoose
-	.connect(
-		"mongodb+srv://emericperso_db_user:AiTJ1H0c1Wwkn68H@cluster0.0yvbwrp.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0",
-		{ useNewUrlParser: true, useUnifiedTopology: true }
-	)
+	.connect(process.env.MONGODBCONECT, {
+		useNewUrlParser: true,
+		useUnifiedTopology: true,
+	})
 	.then(() => console.log("Connexion à MongoDB réussie !"))
 	.catch(() => console.log("Connexion à MongoDB échouée !"));
 
